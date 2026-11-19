@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13 and lower: lets getSdkStatus() see the Health Connect app. Merges into the host app. -->
+    <queries>
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
+    <application>
+        <activity android:name="dev.hcsync.ConnectActivity" android:exported="false" android:theme="@style/HcSync.Connect" />
+    </application>
+    <!-- The host app declares the health.READ_* permissions it actually needs, plus the
+         Health Connect privacy-policy activity, as Google Play requires. See README. -->
+</manifest>

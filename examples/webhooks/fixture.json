@@ -1,0 +1,1 @@
+{"id":"evt_local_fixture","event":"records.synced","project_id":"local_fixture","user_id":"sample_user","records":[{"id":"steps_fixture","type":"Steps","start_time":"2026-11-01T00:00:00Z","end_time":"2026-11-01T01:00:00Z","value":{"count":42},"source":"local_fixture"}]}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hcsync_bg">#121316</color>
+    <color name="hcsync_text">#E4E2E6</color>
+    <color name="hcsync_text_secondary">#C7C6D0</color>
+    <color name="hcsync_accent">#8AB4F8</color>
+</resources>

@@ -1,0 +1,48 @@
+{
+  "name": "hcsync-react-native",
+  "version": "0.1.0",
+  "description": "Sync Android Health Connect data from React Native and Expo to REST and webhooks.",
+  "license": "MIT",
+  "homepage": "https://hcsync.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://hcsync.dev",
+    "directory": "public/sdk"
+  },
+  "keywords": [
+    "health connect",
+    "react native",
+    "expo",
+    "android",
+    "fitbit alternative",
+    "health data api",
+    "webhooks"
+  ],
+  "main": "hcsync-react-native.js",
+  "react-native": "hcsync-react-native.ts",
+  "types": "hcsync-react-native.d.ts",
+  "files": [
+    "hcsync-react-native.js",
+    "hcsync-react-native.ts",
+    "hcsync-react-native.d.ts",
+    "app.plugin.js",
+    "LICENSE",
+    "README.md",
+    "build.mjs"
+  ],
+  "peerDependencies": {
+    "react-native-health-connect": ">=3 <4",
+    "@react-native-async-storage/async-storage": ">=1 <4",
+    "react-native": ">=0.73",
+    "expo": ">=50"
+  },
+  "peerDependenciesMeta": {
+    "expo": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs"
+  }
+}

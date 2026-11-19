@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Override any of these in your app's res/values (and values-night) to theme the Connect screen. -->
+<resources>
+    <color name="hcsync_bg">#FFFFFF</color>
+    <color name="hcsync_text">#1B1B1F</color>
+    <color name="hcsync_text_secondary">#46464F</color>
+    <color name="hcsync_accent">#1A5FD0</color>
+</resources>
