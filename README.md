@@ -1,8 +1,10 @@
 # HC Sync for Android
 
-The HC Sync Android SDK reads the Health Connect records your user allows and uploads them to HC Sync, which sends signed webhooks to your server.
+Health Connect stores records on the phone and has no cloud API. Use the HC Sync Android SDK or the [React Native wrapper with its Expo plugin](react-native/README.md) to upload records your user allows. Your server can read them via REST or receive signed webhooks. AI assistants can access them through an MCP endpoint.
 
-[HC Sync docs](https://hcsync.dev/docs) · [Android sample](android/sample) · [Webhook receivers](examples/webhooks/README.md) · [React Native and Expo](react-native/README.md)
+This repository contains the clients and examples only. The hosted HC Sync backend is closed source. REST and webhooks are free for up to 5 users. Paid plans start at US$5 a month.
+
+[HC Sync docs](https://hcsync.dev/docs) · [Android sample](android/sample) · [Webhook receivers](examples/webhooks/README.md)
 
 ## Install
 
@@ -53,7 +55,7 @@ class MainActivity : ComponentActivity() {
 }
 ```
 
-The Connect screen requests access and runs the first sync. After it succeeds, `HcSync.start(this)` schedules a sync about once an hour while online. Background reads require user permission.
+The SDK explains what it will upload and links to your privacy policy. After the user taps Continue, it requests any missing Health Connect permissions and runs the first sync. After it succeeds, `HcSync.start(this)` schedules a sync about once an hour while online. Background reads require user permission.
 
 ## Permissions
 
@@ -101,18 +103,21 @@ Choose keys from [`SUPPORTED`](android/hcsync/src/main/java/dev/hcsync/Mapping.k
 
 Use the [HC Sync docs](https://hcsync.dev/docs) to configure webhook delivery. The [Node.js and Python examples](examples/webhooks/README.md) include a signed local test fixture. Verify the signature against the raw request body before parsing JSON. The examples acknowledge events without storing them. For production, deduplicate event IDs, handle deletions and durably queue events before acknowledging them.
 
-## Try the sample app
+## No app of your own? Use the sample app with your phone
+
+You can sync your own Health Connect records, including Fitbit data already in Health Connect, without writing Android code. Install the sample app from this repository's Releases page, or build it with `cd android && ./gradlew :sample:assembleDebug`.
 
 1. Create a project at https://hcsync.dev and open the dashboard.
 2. Under "Connect your own phone", show the QR code and scan it with the phone. It opens a page with a button that starts the sample app with a user token filled in.
-3. In the app tap Connect, read the consent screen, choose what to allow in Health Connect, then tap Sync now.
+3. Tap Connect, review the sample app’s consent options and the SDK’s explanation, then choose what to allow in Health Connect. The first sync runs automatically.
 
-Install the sample app from this repository's Releases page, or build it: `cd android && ./gradlew :sample:assembleDebug`.
 The link carries a token that can upload and delete records for that one user. Only follow a link you made yourself. The app shows the project id before you continue.
 
 ## What leaves the device
 
-Each uploaded record includes an ID, type, start time, end time where applicable, values and the source app’s package name. Values can include heart-rate samples, sleep stages, workout type and workout title.
+The clients upload only record types you configure and the user allows. Each uploaded record includes an ID, type, start time, end time where applicable, values and the source app’s package name. Values can include heart-rate samples, sleep stages, workout type and workout title.
+
+Sync requests use the user token for authentication and send record IDs for deletions. The clients add no fields for device identifiers, location, contacts or analytics to sync payloads.
 
 ## Security notes
 
@@ -129,10 +134,10 @@ Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 ## Status
 
-Public beta. Test on your own devices before release.
+Public beta. Tested end to end on an Android 15 emulator. Test on your own devices before release.
 
 ## License
 
-The code in this repository is available under the [MIT License](LICENSE). The hosted backend is separate and closed source. The sample app is provided as is.
+The code in this repository is available under the [MIT License](LICENSE). The sample app is provided as is.
 
 Not affiliated with or endorsed by Google or Fitbit. Fitbit and Health Connect are trademarks of Google LLC.
